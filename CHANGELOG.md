@@ -5,6 +5,20 @@ Tutte le modifiche rilevanti a questo modulo sono documentate in questo file.
 Il formato è basato su [Keep a Changelog](https://keepachangelog.com/it/1.1.0/)
 e questo progetto aderisce al [Semantic Versioning](https://semver.org/lang/it/).
 
+## [1.0.10] - 2026-12-04
+
+### Corretto
+- Il salvataggio della configurazione non va più in errore dove la cartella principale di Magento non è scrivibile
+  (Adobe Commerce Cloud, server con permessi ristretti): il file della manutenzione ora è `var/3com.maintenance`.
+  Il vecchio file `3com.maintenance` nella cartella principale viene ancora riconosciuto e rimosso alla disattivazione.
+
+### Sicurezza
+- Con la manutenzione attiva l'header `X-Requested-With: XMLHttpRequest` non permette più di aggirare il blocco:
+  le chiamate AJAX dei visitatori non abilitati ricevono un 503 JSON, tranne `customer/section/load` (dati privati
+  usati dalla pagina di cortesia).
+- API REST, SOAP e GraphQL rispondono 503 durante la manutenzione (prima restavano aperte). Admin e IP abilitati
+  continuano a funzionare come prima; gli spazi nella lista IP ora vengono ignorati.
+
 ## [1.0.9] - 2026-11-18
 
 ### Modificato
